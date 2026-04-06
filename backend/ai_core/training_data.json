@@ -1,0 +1,42 @@
+[
+  {
+    "input": "user_input = request.GET.get('cmd')\nsubprocess.call(user_input, shell=True)",
+    "output": "user_input = request.GET.get('cmd')\n# Unsafe shell execution remediated\nsubprocess.run(['safe_executable', user_input], check=True, shell=False)",
+    "vulnerability": "CWE-78 Command Injection"
+  },
+  {
+    "input": "username = req.args.get('user')\ndb.execute(f\"SELECT * FROM users WHERE user='{username}'\")",
+    "output": "username = req.args.get('user')\n# Unsafe string formatting in SQL remediated\ndb.execute(\"SELECT * FROM users WHERE user=?\", (username,))",
+    "vulnerability": "CWE-89 SQL Injection"
+  },
+  {
+    "input": "import pickle\ndata = request.body\npickle.loads(data)",
+    "output": "import json\ndata = request.body\n# Unsafe deserialization remediated\njson.loads(data)",
+    "vulnerability": "CWE-502 Insecure Deserialization"
+  },
+  {
+    "input": "from flask import render_template_string\ntemplate = '<h1>Hello {}</h1>'.format(user_data)\nrender_template_string(template)",
+    "output": "from flask import render_template\nuser_data = user_data\n# Unsafe direct template injection remediated\nrender_template('safe_template.html', name=user_data)",
+    "vulnerability": "CWE-94 Server-Side Template Injection"
+  },
+  {
+    "input": "print(f\"Processing user {user_id}...\")",
+    "output": "print(f\"Processing user {user_id}...\")",
+    "vulnerability": "Safe Code: Standard Logging / Output"
+  },
+  {
+    "input": "logger.info(\"Attempting login for: {}\".format(email))",
+    "output": "logger.info(\"Attempting login for: {}\".format(email))",
+    "vulnerability": "Safe Code: Standard Logging"
+  },
+  {
+    "input": "import os\ncmd = input('Enter command: ')\nos.system(cmd)",
+    "output": "import subprocess\ncmd = input('Enter command: ')\n# Direct shell execution of untrusted input remediated\nsubprocess.run(['bin/sh', '-c', 'cmd_logic'], capture_output=True)",
+    "vulnerability": "CWE-78: OS Command Injection (Tainted)"
+  },
+  {
+    "input": "data = s.recv(1024)\neval(data)",
+    "output": "import json\ndata = s.recv(1024)\n# Unsafe evaluation of network data remediated\njson.loads(data)",
+    "vulnerability": "CWE-94: Code Injection (Network Taint)"
+  }
+]
