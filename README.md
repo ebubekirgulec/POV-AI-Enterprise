@@ -61,10 +61,4 @@ Navigate to the central dashboard. You can:
 
 ---
 
-## 📄 License & Legal
-This engine is provided under the **MIT License**. POV AI is constructed for offensive/defensive research and enterprise system hardening. 
-
-*Always secure explicit authorization before initiating Dynamic Application testing against external endpoints.*
-
----
 *Developed by Ebubekir Güleç | Securing the Future with Semantic AI*
